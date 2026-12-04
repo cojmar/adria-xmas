@@ -6,69 +6,73 @@
 <title>Adria Xmas Pack</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none}
-html,body{width:100%;min-height:100%;background:#050a14;color:#eaf2fb;font-family:system-ui,Segoe UI,Roboto,Arial,sans-serif}
-#glow{position:fixed;inset:0;z-index:-1;background:radial-gradient(60% 40% at 50% 0%,rgba(140,40,55,.35),transparent 62%),radial-gradient(50% 35% at 88% 88%,rgba(30,120,80,.3),transparent 62%),radial-gradient(45% 35% at 8% 78%,rgba(40,80,160,.26),transparent 62%),linear-gradient(160deg,#060b18,#0c1626 45%,#070d1a);animation:dg 14s ease-in-out infinite alternate}
-@keyframes dg{to{filter:hue-rotate(18deg) saturate(1.25)}}
-#snow{position:fixed;inset:0;z-index:0;pointer-events:none}
+html,body{width:100%;min-height:100%;background:#040812;color:#eaf2fb;font-family:system-ui,Segoe UI,Roboto,Arial,sans-serif}
+#sky{position:fixed;inset:0;z-index:0;background:radial-gradient(60% 40% at 50% 0%,rgba(150,45,60,.26),transparent 60%),radial-gradient(50% 35% at 85% 85%,rgba(30,120,85,.2),transparent 62%),radial-gradient(45% 35% at 10% 78%,rgba(40,80,160,.18),transparent 62%),linear-gradient(165deg,#060c1a,#0b1628 45%,#070d19);animation:dg 16s ease-in-out infinite alternate}
+@keyframes dg{to{filter:hue-rotate(16deg) saturate(1.2)}}
+#cv{position:fixed;inset:0;z-index:1;pointer-events:none}
 #lights{position:fixed;top:0;left:0;right:0;z-index:3;display:flex;justify-content:center;gap:min(4vw,26px);padding-top:4px;border-top:2px solid rgba(255,255,255,.14);pointer-events:none}
 .bulb{width:11px;height:15px;border-radius:50% 50% 45% 45%;position:relative;animation:bob 2.4s ease-in-out infinite alternate,gl 2.2s ease-in-out infinite alternate}
 .bulb::before{content:'';position:absolute;top:-5px;left:50%;width:1.5px;height:5px;background:rgba(255,255,255,.3);transform:translateX(-50%)}
 @keyframes bob{to{transform:translateY(4px) rotate(14deg)}}
 @keyframes gl{from{filter:brightness(.55)}to{filter:brightness(1.7)}}
-#wrap{position:relative;z-index:1;max-width:980px;margin:0 auto;padding:34px 12px 26px}
+#wrap{position:relative;z-index:2;max-width:980px;margin:0 auto;padding:40px 12px 40px}
 #ttl{font-size:min(9vw,44px);font-weight:800;letter-spacing:2px;text-align:center;background:linear-gradient(90deg,#ffd24d,#fff 28%,#8ff 52%,#ff6b8a 76%,#ffd24d);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sh 8s linear infinite;filter:drop-shadow(0 2px 14px rgba(255,210,90,.25))}
 @keyframes sh{to{background-position:300% 0}}
-#tag{color:#9fb4cc;font-size:13px;letter-spacing:1.2px;text-align:center;margin:8px 0 2px}
-#cnt{color:#7ab;font-size:11.5px;letter-spacing:1.6px;text-align:center;margin-bottom:18px}
-#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
-@media(min-width:640px){#grid{grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:14px}}
-.card{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;border-radius:16px;padding:16px 12px 14px;background:linear-gradient(180deg,rgba(22,34,54,.88),rgba(10,18,32,.92));border:1px solid rgba(255,255,255,.12);box-shadow:0 8px 24px rgba(0,0,0,.45);cursor:pointer;transition:transform .15s,box-shadow .2s,border-color .25s;overflow:hidden}
-.card::before{content:'';position:absolute;inset:0;background:radial-gradient(85% 55% at 50% 0%,var(--c),transparent 70%);opacity:.16;pointer-events:none}
-.card:hover,.card:active{transform:translateY(-4px);border-color:var(--c);box-shadow:0 10px 30px rgba(0,0,0,.5),0 0 22px var(--c)}
-.ic{font-size:40px;filter:drop-shadow(0 0 12px var(--c));transition:transform .2s}
-.card:hover .ic{transform:scale(1.18) rotate(-6deg)}
-.ti{font-size:15px;font-weight:800;color:#fff;text-align:center}
-.tg{font-size:11.5px;line-height:1.45;color:#9fb4cc;text-align:center}
-.pl{margin-top:4px;font:inherit;font-weight:700;font-size:12px;letter-spacing:1.5px;color:#0a1421;background:linear-gradient(180deg,#ffdf6b,#f0b13e);border:none;border-radius:99px;padding:7px 18px;cursor:pointer;box-shadow:0 0 14px rgba(255,210,90,.35)}
+#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px;margin-top:26px}
+@media(min-width:640px){#grid{grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:16px}}
+.card{display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 6px;cursor:pointer;transition:transform .18s}
+.card:active{transform:scale(.97)}
+.ic{width:min(28vw,84px);filter:drop-shadow(0 6px 10px rgba(0,0,0,.5)) drop-shadow(0 0 14px var(--c));transition:transform .22s}
+.card:hover .ic{transform:scale(1.12) translateY(-4px)}
+.ti{font-size:15px;font-weight:800;color:#fff;text-align:center;text-shadow:0 2px 8px #000}
+.tg{font-size:11.5px;line-height:1.45;color:#a8c4da;text-align:center;text-shadow:0 1px 5px #000;max-width:210px}
+.pl{margin-top:2px;font:inherit;font-weight:700;font-size:12px;letter-spacing:1.5px;color:#0a1421;background:linear-gradient(180deg,#ffdf6b,#f0b13e);border:none;border-radius:99px;padding:7px 18px;cursor:pointer;box-shadow:0 0 14px rgba(255,210,90,.35),0 4px 12px rgba(0,0,0,.4)}
 .pl:active{transform:scale(.93)}
-#foot{margin-top:22px;text-align:center;color:#6a8299;font-size:11.5px;line-height:1.7}
-#foot b{color:#a8c4da}
+#foot{margin-top:30px;text-align:center;color:#7ab;letter-spacing:3px;font-size:12px;text-shadow:0 1px 5px #000}
 #ov{position:fixed;inset:0;z-index:10;display:none;background:#000}
 #ov.on{display:block}
 #fr{width:100%;height:100%;border:0;display:block}
-#back{position:fixed;top:10px;left:10px;z-index:12;background:rgba(10,20,34,.72);border:1px solid rgba(255,255,255,.25);color:#fff;border-radius:99px;padding:8px 14px;font-size:13px;font-weight:700;cursor:pointer;backdrop-filter:blur(6px);box-shadow:0 4px 16px rgba(0,0,0,.5)}
-#back:active{transform:scale(.92)}
+#back{position:fixed;top:12px;left:12px;z-index:12;width:38px;height:38px;border-radius:50%;background:rgba(10,20,34,.6);border:1px solid rgba(255,255,255,.22);cursor:pointer;display:flex;align-items:center;justify-content:center;backdrop-filter:blur(6px)}
+#back:active{transform:scale(.9)}
+#back svg{width:20px;height:20px}
 </style>
 </head>
 <body>
-<div id="glow"></div>
-<canvas id="snow"></canvas>
+<div id="sky"></div>
+<canvas id="cv"></canvas>
 <div id="lights"></div>
 <div id="wrap">
 <div id="ttl">ADRIA XMAS PACK</div>
-<div id="tag">A hand-crafted Christmas arcade collection</div>
-<div id="cnt"></div>
 <div id="grid"></div>
-<div id="foot"><b>Add a game:</b> drop a new .html file in this folder, add one entry to games.json, refresh.<br><b>ESC</b> returns to the pack from any game.</div>
+<div id="foot">· Merry Christmas ·</div>
 </div>
-<div id="ov"><iframe id="fr" src="about:blank" allow="autoplay"></iframe><button id="back">‹ Back to Pack · ESC</button></div>
+<div id="ov"><iframe id="fr" src="about:blank" allow="autoplay"></iframe><button id="back"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14 5 L7 12 L14 19"/><path d="M7 12 H20" opacity=".55"/></svg></button></div>
 <script>
 var L=document.getElementById('lights'),cols=['#ff5b5b','#ffd24d','#6fd6a0','#6ab2ff','#ff8fd0'];
 for(var i=0;i<12;i++){var b=document.createElement('div');b.className='bulb';var c=cols[i%cols.length];b.style.background=c;b.style.boxShadow='0 0 14px '+c;b.style.animationDelay=(i*.23)+'s,'+(i*.31)+'s';L.appendChild(b);}
 var ov=document.getElementById('ov'),fr=document.getElementById('fr'),grid=document.getElementById('grid'),back=document.getElementById('back');
-var FALLBACK=[["Drifting_Santa.html","Drifting Santa","🎅","#e23b3b","Slide, drift and deliver gifts through snowy levels."],["SnakeZ.html","SnakeZ","🐍","#4fd07a","Multi-snake arena with fruit, jokes and a live leaderboard."],["Neon_Swarm.html","Neon Swarm","🛸","#44aaff","Wave shooter — drag to fly, tap to fire, chain combos."],["F1_Racer.html","F1 Racer","🏎️","#e74c3c","Three-lap WebGL race with speedometer and touch steering."],["Kage_Wanderer_blade.html","Kage Wanderer Blade","⚔️","#b8912f","Samurai blade quest with HP, XP and boss fights."],["Hakuna_Matata.html","Hakuna Matata","🦁","#f1c40f","Savanna adventure — lion fun on canvas."],["Piano_Isle.html","Piano Isle","🎹","#9b59b6","Tap the note dock, make the isle sing."]];
-function render(gs){grid.innerHTML='';document.getElementById('cnt').textContent=gs.length+' games · mobile & desktop ready';gs.forEach(function(g){var c=document.createElement('div');c.className='card';c.style.setProperty('--c',g.color);c.innerHTML='<div class="ic">'+g.icon+'</div><div class="ti">'+g.title+'</div><div class="tg">'+g.tag+'</div><button class="pl">▶ PLAY</button>';c.onclick=function(){launch(g);};grid.appendChild(c);});}
-function launch(g){fr.src=g.file;ov.classList.add('on');back.textContent='‹ '+g.title+' · ESC';}
-function closeGame(){fr.src='about:blank';ov.classList.remove('on');back.textContent='‹ Back to Pack · ESC';}
+function render(gs){grid.innerHTML='';gs.forEach(function(g){var c=document.createElement('div');c.className='card';c.style.setProperty('--c',g.color);c.innerHTML='<div class="ic">'+g.icon+'</div><div class="ti">'+g.title+'</div><div class="tg">'+g.tag+'</div><button class="pl">▶ PLAY</button>';c.onclick=function(){launch(g);};grid.appendChild(c);});}
+function launch(g){fr.src='assets/'+g.file;ov.classList.add('on');}
+function closeGame(){fr.src='about:blank';ov.classList.remove('on');}
 back.onclick=closeGame;
 window.addEventListener('keydown',function(e){if(e.key==='Escape'&&ov.classList.contains('on'))closeGame();});
 fr.addEventListener('load',function(){try{fr.contentWindow.addEventListener('keydown',function(e){if(e.key==='Escape')closeGame();});}catch(e){}});
-fetch('games.json').then(function(r){return r.json();}).then(function(d){if(d.name)document.getElementById('ttl').textContent=d.name.toUpperCase();if(d.tagline)document.getElementById('tag').textContent=d.tagline;if(d.games)render(d.games);}).catch(function(){render(FALLBACK);});
-var snow=document.getElementById('snow'),sx=snow.getContext('2d'),W=0,H=0,DPR=1,ps=[];
-function rs(){DPR=Math.min(window.devicePixelRatio||1,2);W=window.innerWidth;H=window.innerHeight;snow.width=W*DPR;snow.height=H*DPR;sx.setTransform(DPR,0,0,DPR,0,0);var n=Math.max(40,Math.min(110,Math.round(W/10)));ps=[];for(var i=0;i<n;i++)ps.push({x:Math.random()*W,y:Math.random()*H,r:.8+Math.random()*2.6,v:15+Math.random()*45,a:.35+Math.random()*.55,p:Math.random()*6.28,s:12+Math.random()*22});}
-window.addEventListener('resize',rs);rs();
+var FB=[["Drifting_Santa.html","Drifting Santa","#e23b3b","Slide, drift and deliver gifts through snowy levels.","<svg viewBox='0 0 100 100'><circle cx='50' cy='58' r='30' fill='#ffe3cf'/><path d='M20 44 Q50 8 80 44 Z' fill='#d23b3b'/><rect x='18' y='38' width='64' height='10' rx='5' fill='#fff'/><circle cx='80' cy='16' r='8' fill='#fff'/><circle cx='41' cy='54' r='3' fill='#2b3a4a'/><circle cx='59' cy='54' r='3' fill='#2b3a4a'/><path d='M30 68 Q50 94 70 68 Q60 84 50 84 Q40 84 30 68' fill='#fff'/></svg>"],["SnakeZ.html","SnakeZ","#4fd07a","Multi-snake arena with fruit, jokes and a live leaderboard.","<svg viewBox='0 0 100 100'><path d='M22 86 Q8 62 30 52 Q62 40 54 26 Q50 14 38 14' fill='none' stroke='#4fd07a' stroke-width='15' stroke-linecap='round'/><circle cx='38' cy='13' r='10' fill='#5fe08c'/><circle cx='41' cy='10' r='2.5' fill='#123a24'/><path d='M47 14 L62 9 M47 16 L59 21' stroke='#e23b3b' stroke-width='2.2' stroke-linecap='round'/></svg>"],["Neon_Swarm.html","Neon Swarm","#44aaff","Wave shooter — drag to fly, tap to fire, chain combos.","<svg viewBox='0 0 100 100'><path d='M50 10 L80 60 L50 48 L20 60 Z' fill='#7ff'/><path d='M34 64 Q50 74 66 64 L59 82 Q50 88 41 82 Z' fill='#3fb0ff'/><circle cx='50' cy='34' r='8' fill='#08243a'/><circle cx='50' cy='34' r='3' fill='#7ff'/></svg>"],["F1_Racer.html","F1 Racer","#e74c3c","Three-lap WebGL race with speedometer and touch steering.","<svg viewBox='0 0 100 100'><path d='M8 72 L12 60 Q26 52 40 50 L52 36 Q62 32 70 34 L76 48 L88 52 Q94 57 92 72 Z' fill='#e74c3c'/><rect x='80' y='26' width='14' height='6' rx='2' fill='#e74c3c'/><rect x='82' y='32' width='4' height='16' fill='#222'/><circle cx='24' cy='76' r='11' fill='#1c232e'/><circle cx='24' cy='76' r='4' fill='#8899aa'/><circle cx='76' cy='76' r='11' fill='#1c232e'/><circle cx='76' cy='76' r='4' fill='#8899aa'/><circle cx='58' cy='41' r='6' fill='#fff'/></svg>"],["Kage_Wanderer_blade.html","Kage Wanderer Blade","#b8912f","Samurai blade quest with HP, XP and boss fights.","<svg viewBox='0 0 100 100'><path d='M26 76 L82 20 L90 12 L86 25 L31 83 Z' fill='#e6eaf4'/><path d='M12 90 L24 78' stroke='#3a2c14' stroke-width='9' stroke-linecap='round'/><circle cx='27' cy='75' r='7' fill='#b8912f'/></svg>"],["Hakuna_Matata.html","Hakuna Matata","#f1c40f","Savanna adventure — lion fun on canvas.","<svg viewBox='0 0 100 100'><circle cx='50' cy='50' r='35' fill='#a86a32'/><circle cx='50' cy='52' r='24' fill='#f1c40f'/><ellipse cx='50' cy='64' rx='13' ry='8' fill='#ffe08a'/><circle cx='41' cy='44' r='3' fill='#222'/><circle cx='59' cy='44' r='3' fill='#222'/><path d='M47 60 L53 60 L50 65 Z' fill='#222'/></svg>"],["Piano_Isle.html","Piano Isle","#9b59b6","Tap the note dock, make the isle sing.","<svg viewBox='0 0 100 100'><rect x='10' y='28' width='80' height='52' rx='5' fill='#fff'/><rect x='10' y='28' width='14' height='52' rx='4' fill='#9b59b6'/><rect x='32' y='28' width='10' height='28' fill='#141420'/><rect x='54' y='28' width='10' height='28' fill='#141420'/><rect x='72' y='28' width='8' height='28' fill='#141420'/></svg>"]];
+fetch('assets/games.json').then(function(r){return r.json();}).then(function(d){if(d.name)document.getElementById('ttl').textContent=d.name.toUpperCase();if(d.games)render(d.games);}).catch(function(){render(FB.map(function(g){return{file:g[0],title:g[1],color:g[2],tag:g[3],icon:g[4]};}));});
+var cv=document.getElementById('cv'),cx=cv.getContext('2d'),W=0,H=0,DPR=1,ps=[],buckets=[],nb=0,stars=[],men=[],T=0;
+function rs(){DPR=Math.min(window.devicePixelRatio||1,2);W=window.innerWidth;H=window.innerHeight;cv.width=W*DPR;cv.height=H*DPR;cx.setTransform(DPR,0,0,DPR,0,0);nb=Math.max(40,Math.ceil(W/8));buckets=new Array(nb).fill(2+Math.random()*3);var n=Math.max(45,Math.min(120,Math.round(W/9)));ps=[];for(var i=0;i<n;i++)ps.push({x:Math.random()*W,y:Math.random()*H,r:.7+Math.random()*2.2,v:18+Math.random()*40,a:.35+Math.random()*.5,sw:10+Math.random()*22,p:Math.random()*6.28});stars=[];var m=Math.min(60,Math.round(W/12));for(var i=0;i<m;i++)stars.push({x:Math.random()*W,y:Math.random()*H*.5,r:.6+Math.random()*1.2,ph:Math.random()*6.28});}
+function gi(x){return Math.max(0,Math.min(nb-1,Math.floor(x/(W/nb))));}
+function snowman(m){var x=m.x+Math.sin(T*.6+m.ph)*1.5,g=gi(x),gy=H-12-buckets[g];cx.globalAlpha=m.a;cx.strokeStyle='#7a5230';cx.lineWidth=2;cx.beginPath();cx.moveTo(x-14,gy-38);cx.lineTo(x-27,gy-45);cx.moveTo(x+14,gy-38);cx.lineTo(x+27,gy-44);cx.stroke();cx.fillStyle='#f4f8ff';for(var k=0;k<3;k++){var rr=[22,15,10][k],yy=[gy-14,gy-38,gy-56][k];cx.beginPath();cx.arc(x,yy,rr,0,6.283);cx.fill();}cx.fillStyle='#d23b3b';cx.fillRect(x-10,gy-47,20,5);cx.fillRect(x+7,gy-47,4,13);cx.fillStyle='#1a2433';cx.fillRect(x-12,gy-66,24,4);cx.fillRect(x-8,gy-74,16,8);cx.fillStyle='#101820';cx.beginPath();cx.arc(x-3,gy-58,1.7,0,6.283);cx.fill();cx.beginPath();cx.arc(x+3,gy-58,1.7,0,6.283);cx.fill();cx.fillStyle='#f09040';cx.beginPath();cx.moveTo(x,gy-55);cx.lineTo(x+5,gy-53);cx.lineTo(x,gy-51);cx.closePath();cx.fill();cx.globalAlpha=1;}
 var lt=0;
-function loop(t){requestAnimationFrame(loop);var d=Math.min(.05,(t-lt)/1000);lt=t;sx.clearRect(0,0,W,H);for(var i=0;i<ps.length;i++){var p=ps[i];p.y+=p.v*d;p.x+=Math.sin(p.p+i)*p.s*d;p.p+=d*.8;if(p.y>H+6){p.y=-6;p.x=Math.random()*W;}sx.globalAlpha=p.a;sx.fillStyle='#dff';sx.beginPath();sx.arc(p.x,p.y,p.r,0,6.283);sx.fill();}sx.globalAlpha=1;}
+function loop(t){requestAnimationFrame(loop);var d=Math.min(.05,(t-lt)/1000);lt=t;T+=d;cx.clearRect(0,0,W,H);
+for(var b=0;b<2;b++){cx.globalAlpha=.04+b*.02;cx.fillStyle=b?'#2ee6a8':'#7ab6ff';cx.beginPath();cx.moveTo(0,0);for(var x=0;x<=W;x+=14)cx.lineTo(x,H*(.12+.06*b)+Math.sin(x*.012+T*(.3+.2*b)+b*2)*22);cx.lineTo(W,0);cx.closePath();cx.fill();}cx.globalAlpha=1;
+for(var i=0;i<stars.length;i++){var s=stars[i];cx.globalAlpha=.25+.5*Math.abs(Math.sin(s.ph+T*.7));cx.fillStyle='#cfe4ff';cx.beginPath();cx.arc(s.x,s.y,s.r,0,6.283);cx.fill();}cx.globalAlpha=1;
+for(var i=0;i<nb;i++)buckets[i]=Math.max(0,buckets[i]-d*.6);
+if(men.length<3&&Math.random()<d*.5){var bi=Math.floor(Math.random()*nb);if(buckets[bi]>34){men.push({x:bi*W/nb,a:0,ph:Math.random()*6.28});if(men.length>3)men.shift();}}
+for(var i=0;i<ps.length;i++){var p=ps[i];p.y+=p.v*d;p.x+=Math.sin(p.p+i)*p.sw*d;p.p+=d*.9;var g=gi(p.x),top=H-12-buckets[g];if(p.y>=top){buckets[g]=Math.min(70,buckets[g]+p.r*.45);continue;}if(p.y>H+6||p.x<-8||p.x>W+8){p.y=-6;p.x=Math.random()*W;}cx.globalAlpha=p.a;cx.fillStyle='#e2ecff';cx.beginPath();cx.arc(p.x,p.y,p.r,0,6.283);cx.fill();}cx.globalAlpha=1;
+cx.fillStyle='#eef5ff';cx.beginPath();cx.moveTo(0,H);cx.lineTo(0,H-12-buckets[0]);for(var i=1;i<nb;i++)cx.lineTo(i*W/nb,H-12-buckets[i]);cx.lineTo(W,H);cx.closePath();cx.fill();
+for(var i=0;i<men.length;i++){men[i].a=Math.min(1,men[i].a+d*1.4);snowman(men[i]);}}
+window.addEventListener('resize',rs);rs();
 requestAnimationFrame(loop);
 </script>
 </body>
