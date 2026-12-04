@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Adria Xmas Pack</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none}
+html,body{width:100%;min-height:100%;background:#050a14;color:#eaf2fb;font-family:system-ui,Segoe UI,Roboto,Arial,sans-serif}
+#glow{position:fixed;inset:0;z-index:-1;background:radial-gradient(60% 40% at 50% 0%,rgba(140,40,55,.35),transparent 62%),radial-gradient(50% 35% at 88% 88%,rgba(30,120,80,.3),transparent 62%),radial-gradient(45% 35% at 8% 78%,rgba(40,80,160,.26),transparent 62%),linear-gradient(160deg,#060b18,#0c1626 45%,#070d1a);animation:dg 14s ease-in-out infinite alternate}
+@keyframes dg{to{filter:hue-rotate(18deg) saturate(1.25)}}
+#snow{position:fixed;inset:0;z-index:0;pointer-events:none}
+#lights{position:fixed;top:0;left:0;right:0;z-index:3;display:flex;justify-content:center;gap:min(4vw,26px);padding-top:4px;border-top:2px solid rgba(255,255,255,.14);pointer-events:none}
+.bulb{width:11px;height:15px;border-radius:50% 50% 45% 45%;position:relative;animation:bob 2.4s ease-in-out infinite alternate,gl 2.2s ease-in-out infinite alternate}
+.bulb::before{content:'';position:absolute;top:-5px;left:50%;width:1.5px;height:5px;background:rgba(255,255,255,.3);transform:translateX(-50%)}
+@keyframes bob{to{transform:translateY(4px) rotate(14deg)}}
+@keyframes gl{from{filter:brightness(.55)}to{filter:brightness(1.7)}}
+#wrap{position:relative;z-index:1;max-width:980px;margin:0 auto;padding:34px 12px 26px}
+#ttl{font-size:min(9vw,44px);font-weight:800;letter-spacing:2px;text-align:center;background:linear-gradient(90deg,#ffd24d,#fff 28%,#8ff 52%,#ff6b8a 76%,#ffd24d);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sh 8s linear infinite;filter:drop-shadow(0 2px 14px rgba(255,210,90,.25))}
+@keyframes sh{to{background-position:300% 0}}
+#tag{color:#9fb4cc;font-size:13px;letter-spacing:1.2px;text-align:center;margin:8px 0 2px}
+#cnt{color:#7ab;font-size:11.5px;letter-spacing:1.6px;text-align:center;margin-bottom:18px}
+#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+@media(min-width:640px){#grid{grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:14px}}
+.card{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;border-radius:16px;padding:16px 12px 14px;background:linear-gradient(180deg,rgba(22,34,54,.88),rgba(10,18,32,.92));border:1px solid rgba(255,255,255,.12);box-shadow:0 8px 24px rgba(0,0,0,.45);cursor:pointer;transition:transform .15s,box-shadow .2s,border-color .25s;overflow:hidden}
+.card::before{content:'';position:absolute;inset:0;background:radial-gradient(85% 55% at 50% 0%,var(--c),transparent 70%);opacity:.16;pointer-events:none}
+.card:hover,.card:active{transform:translateY(-4px);border-color:var(--c);box-shadow:0 10px 30px rgba(0,0,0,.5),0 0 22px var(--c)}
+.ic{font-size:40px;filter:drop-shadow(0 0 12px var(--c));transition:transform .2s}
+.card:hover .ic{transform:scale(1.18) rotate(-6deg)}
+.ti{font-size:15px;font-weight:800;color:#fff;text-align:center}
+.tg{font-size:11.5px;line-height:1.45;color:#9fb4cc;text-align:center}
+.pl{margin-top:4px;font:inherit;font-weight:700;font-size:12px;letter-spacing:1.5px;color:#0a1421;background:linear-gradient(180deg,#ffdf6b,#f0b13e);border:none;border-radius:99px;padding:7px 18px;cursor:pointer;box-shadow:0 0 14px rgba(255,210,90,.35)}
+.pl:active{transform:scale(.93)}
+#foot{margin-top:22px;text-align:center;color:#6a8299;font-size:11.5px;line-height:1.7}
+#foot b{color:#a8c4da}
+#ov{position:fixed;inset:0;z-index:10;display:none;background:#000}
+#ov.on{display:block}
+#fr{width:100%;height:100%;border:0;display:block}
+#back{position:fixed;top:10px;left:10px;z-index:12;background:rgba(10,20,34,.72);border:1px solid rgba(255,255,255,.25);color:#fff;border-radius:99px;padding:8px 14px;font-size:13px;font-weight:700;cursor:pointer;backdrop-filter:blur(6px);box-shadow:0 4px 16px rgba(0,0,0,.5)}
+#back:active{transform:scale(.92)}
+</style>
+</head>
+<body>
+<div id="glow"></div>
+<canvas id="snow"></canvas>
+<div id="lights"></div>
+<div id="wrap">
+<div id="ttl">ADRIA XMAS PACK</div>
+<div id="tag">A hand-crafted Christmas arcade collection</div>
+<div id="cnt"></div>
+<div id="grid"></div>
+<div id="foot"><b>Add a game:</b> drop a new .html file in this folder, add one entry to games.json, refresh.<br><b>ESC</b> returns to the pack from any game.</div>
+</div>
+<div id="ov"><iframe id="fr" src="about:blank" allow="autoplay"></iframe><button id="back">‹ Back to Pack · ESC</button></div>
+<script>
+var L=document.getElementById('lights'),cols=['#ff5b5b','#ffd24d','#6fd6a0','#6ab2ff','#ff8fd0'];
+for(var i=0;i<12;i++){var b=document.createElement('div');b.className='bulb';var c=cols[i%cols.length];b.style.background=c;b.style.boxShadow='0 0 14px '+c;b.style.animationDelay=(i*.23)+'s,'+(i*.31)+'s';L.appendChild(b);}
+var ov=document.getElementById('ov'),fr=document.getElementById('fr'),grid=document.getElementById('grid'),back=document.getElementById('back');
+var FALLBACK=[["Drifting_Santa.html","Drifting Santa","🎅","#e23b3b","Slide, drift and deliver gifts through snowy levels."],["SnakeZ.html","SnakeZ","🐍","#4fd07a","Multi-snake arena with fruit, jokes and a live leaderboard."],["Neon_Swarm.html","Neon Swarm","🛸","#44aaff","Wave shooter — drag to fly, tap to fire, chain combos."],["F1_Racer.html","F1 Racer","🏎️","#e74c3c","Three-lap WebGL race with speedometer and touch steering."],["Kage_Wanderer_blade.html","Kage Wanderer Blade","⚔️","#b8912f","Samurai blade quest with HP, XP and boss fights."],["Hakuna_Matata.html","Hakuna Matata","🦁","#f1c40f","Savanna adventure — lion fun on canvas."],["Piano_Isle.html","Piano Isle","🎹","#9b59b6","Tap the note dock, make the isle sing."]];
+function render(gs){grid.innerHTML='';document.getElementById('cnt').textContent=gs.length+' games · mobile & desktop ready';gs.forEach(function(g){var c=document.createElement('div');c.className='card';c.style.setProperty('--c',g.color);c.innerHTML='<div class="ic">'+g.icon+'</div><div class="ti">'+g.title+'</div><div class="tg">'+g.tag+'</div><button class="pl">▶ PLAY</button>';c.onclick=function(){launch(g);};grid.appendChild(c);});}
+function launch(g){fr.src=g.file;ov.classList.add('on');back.textContent='‹ '+g.title+' · ESC';}
+function closeGame(){fr.src='about:blank';ov.classList.remove('on');back.textContent='‹ Back to Pack · ESC';}
+back.onclick=closeGame;
+window.addEventListener('keydown',function(e){if(e.key==='Escape'&&ov.classList.contains('on'))closeGame();});
+fr.addEventListener('load',function(){try{fr.contentWindow.addEventListener('keydown',function(e){if(e.key==='Escape')closeGame();});}catch(e){}});
+fetch('games.json').then(function(r){return r.json();}).then(function(d){if(d.name)document.getElementById('ttl').textContent=d.name.toUpperCase();if(d.tagline)document.getElementById('tag').textContent=d.tagline;if(d.games)render(d.games);}).catch(function(){render(FALLBACK);});
+var snow=document.getElementById('snow'),sx=snow.getContext('2d'),W=0,H=0,DPR=1,ps=[];
+function rs(){DPR=Math.min(window.devicePixelRatio||1,2);W=window.innerWidth;H=window.innerHeight;snow.width=W*DPR;snow.height=H*DPR;sx.setTransform(DPR,0,0,DPR,0,0);var n=Math.max(40,Math.min(110,Math.round(W/10)));ps=[];for(var i=0;i<n;i++)ps.push({x:Math.random()*W,y:Math.random()*H,r:.8+Math.random()*2.6,v:15+Math.random()*45,a:.35+Math.random()*.55,p:Math.random()*6.28,s:12+Math.random()*22});}
+window.addEventListener('resize',rs);rs();
+var lt=0;
+function loop(t){requestAnimationFrame(loop);var d=Math.min(.05,(t-lt)/1000);lt=t;sx.clearRect(0,0,W,H);for(var i=0;i<ps.length;i++){var p=ps[i];p.y+=p.v*d;p.x+=Math.sin(p.p+i)*p.s*d;p.p+=d*.8;if(p.y>H+6){p.y=-6;p.x=Math.random()*W;}sx.globalAlpha=p.a;sx.fillStyle='#dff';sx.beginPath();sx.arc(p.x,p.y,p.r,0,6.283);sx.fill();}sx.globalAlpha=1;}
+requestAnimationFrame(loop);
+</script>
+</body>
+</html>

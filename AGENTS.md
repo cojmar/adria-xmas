@@ -1,7 +1,7 @@
 # adria-xmas
 
-Collection of standalone single-file browser mini-games (Christmas/arcade themes).
-Each game is ONE self-contained `.html` file: inline `<style>`, inline `<script>`, canvas rendering.
+Christmas mini-game pack: `index.html` is the launcher ("Adria Xmas Pack") that loads each game — a self-contained `.html` file with inline `<style>`, inline `<script>`, canvas rendering — into a fullscreen iframe.
+The game list lives in `games.json` (file, title, icon, color, tag); add a game by dropping a new `.html` + one JSON entry. Launcher fetches `games.json`; on `file://` fetch is blocked, so it falls back to an embedded list. Serve with `python3 -m http.server 8090` (launcher + iframe need HTTP).
 No package.json, no build system, no test suite, no git repository — `git` commands fail here.
 
 ## Files
