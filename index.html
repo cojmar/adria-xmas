@@ -36,12 +36,20 @@ html,body{width:100%;min-height:100%;background:#040812;color:#eaf2fb;font-famil
 #back:hover,#back:active{opacity:1}
 #back:active{transform:translateY(-50%) scale(.9)}
 #back svg{width:15px;height:15px}
+#frost{position:fixed;inset:0;z-index:11;pointer-events:none;background:radial-gradient(110% 80% at 0 0,rgba(205,232,255,.18),transparent 50%),radial-gradient(110% 80% at 100% 0,rgba(205,232,255,.18),transparent 50%),radial-gradient(110% 80% at 0 100%,rgba(205,232,255,.18),transparent 50%),radial-gradient(110% 80% at 100% 100%,rgba(205,232,255,.18),transparent 50%),linear-gradient(180deg,rgba(190,225,255,.13),transparent 22%),linear-gradient(0deg,rgba(190,225,255,.13),transparent 22%),linear-gradient(90deg,rgba(190,225,255,.13),transparent 16%),linear-gradient(270deg,rgba(190,225,255,.13),transparent 16%);box-shadow:inset 0 0 100px 30px rgba(175,218,255,.2);animation:fs 12s ease-in-out infinite alternate}
+@keyframes fs{to{filter:brightness(1.3)}}
+.frd{position:fixed;width:min(30vw,190px);aspect-ratio:1;z-index:12;pointer-events:none;opacity:.35;filter:drop-shadow(0 0 6px rgba(210,240,255,.7))}
+.frd svg{width:100%;height:100%}
+.frd.tr{transform:scaleX(-1)}
+.frd.bl{transform:scaleY(-1)}
+.frd.br{transform:scaleX(-1) scaleY(-1)}
 </style>
 </head>
 <body>
 <div id="sky"></div>
 <canvas id="cv"></canvas>
 <div id="lights"></div>
+<div id="frost"></div>
 <div id="wrap">
 <div id="ttl">ADRIA XMAS PACK</div>
 <div id="grid"></div>
@@ -51,6 +59,8 @@ html,body{width:100%;min-height:100%;background:#040812;color:#eaf2fb;font-famil
 <script>
 var L=document.getElementById('lights'),cols=['#ff5b5b','#ffd24d','#6fd6a0','#6ab2ff','#ff8fd0'];
 for(var i=0;i<12;i++){var b=document.createElement('div');b.className='bulb';var c=cols[i%cols.length];b.style.background=c;b.style.boxShadow='0 0 14px '+c;b.style.animationDelay=(i*.23)+'s,'+(i*.31)+'s';L.appendChild(b);}
+function frond(){var s='<svg viewBox="0 0 120 120"><g stroke="#e3f0fa" fill="none" stroke-linecap="round">';var an=[10,24,38,52,66,78],ln=[112,92,74,58,42,28];for(var i=0;i<6;i++){var a=an[i]*Math.PI/180,ex=Math.cos(a)*ln[i],ey=Math.sin(a)*ln[i];s+='<path d="M4 4 L'+ex.toFixed(1)+' '+ey.toFixed(1)+'" stroke-width="2"/>';var mx=Math.cos(a)*ln[i]*.62,my=Math.sin(a)*ln[i]*.62;for(var k=-1;k<2;k+=2){var b=a+k*.55,nx=mx+Math.cos(b)*13,ny=my+Math.sin(b)*13;s+='<path d="M'+mx.toFixed(1)+' '+my.toFixed(1)+' L'+nx.toFixed(1)+' '+ny.toFixed(1)+'" stroke-width="1.1"/>';}}s+='<circle cx="4" cy="4" r="3.2" fill="#eef7ff" stroke="none"/></g></svg>';return s;}
+for(var c=0;c<4;c++){var d=document.createElement('div');d.className='frd '+['tl','tr','bl','br'][c];d.style[c<2?'top':'bottom']='0';d.style[c%2?'right':'left']='0';d.innerHTML=frond();document.body.appendChild(d);}
 var ov=document.getElementById('ov'),fr=document.getElementById('fr'),grid=document.getElementById('grid'),back=document.getElementById('back');
 function render(gs){grid.innerHTML='';gs.forEach(function(g){var c=document.createElement('div');c.className='card';c.style.setProperty('--c',g.color);c.innerHTML='<div class="ic">'+g.icon+'</div><div class="ti">'+g.title+'</div><div class="tg">'+g.tag+'</div><button class="pl">▶ PLAY</button>';c.onclick=function(){launch(g);};grid.appendChild(c);});}
 function launch(g){fr.src='assets/'+g.file;ov.classList.add('on');}
