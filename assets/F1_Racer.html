@@ -143,14 +143,18 @@ clouds(12,cx0,cz0,0xffffff,0.75);
 function decoSeaside(cx0,cz0,gs){
 seaTexG=mkSeaTex();worldTex.push(seaTexG);
 var sea=new THREE.Mesh(new THREE.PlaneGeometry(9000,9000),new THREE.MeshLambertMaterial({map:seaTexG}));
-sea.rotation.x=-Math.PI/2;sea.position.set(cx0,-0.5,cz0);scene.add(sea);
-var beach=new THREE.Mesh(new THREE.PlaneGeometry(gs+280,gs+280),new THREE.MeshLambertMaterial({color:0xe2cf9a}));
+sea.rotation.x=-Math.PI/2;sea.position.set(cx0,-0.44,cz0);scene.add(sea);
+var beach=new THREE.Mesh(new THREE.CircleGeometry(gs/2+40,48),new THREE.MeshLambertMaterial({color:0xe2cf9a}));
 beach.rotation.x=-Math.PI/2;beach.position.set(cx0,-0.17,cz0);beach.receiveShadow=true;scene.add(beach);
+var wet=new THREE.Mesh(new THREE.RingGeometry(gs/2+40,gs/2+64,48),new THREE.MeshLambertMaterial({color:0xc9a876,side:THREE.DoubleSide}));
+wet.rotation.x=-Math.PI/2;wet.position.set(cx0,-0.30,cz0);scene.add(wet);
+var foam=new THREE.Mesh(new THREE.RingGeometry(gs/2+60,gs/2+76,48),new THREE.MeshBasicMaterial({color:0xf4fbff,transparent:true,opacity:0.5,depthWrite:false,side:THREE.DoubleSide}));
+foam.rotation.x=-Math.PI/2;foam.position.set(cx0,-0.35,cz0);scene.add(foam);
 var glit=new THREE.Mesh(new THREE.PlaneGeometry(1300,450),new THREE.MeshBasicMaterial({map:glowT,transparent:true,opacity:0.55,depthWrite:false,blending:THREE.AdditiveBlending,color:0xffc070}));
 glit.rotation.x=-Math.PI/2;glit.position.set(cx0+700,-0.35,cz0-520);scene.add(glit);
 for(var t=0;t<110;t++){var x=(Math.random()-0.5)*(gs-80)+cx0,z=(Math.random()-0.5)*(gs-80)+cz0;if(distTrack(x,z)>HALF+9&&Math.hypot(x-cx0,z-cz0)<gs/2-30)palm(x,z,0.8+Math.random()*0.7);}
 for(var t=0;t<40;t++){var an=Math.random()*6.283,rr=gs/2-10-Math.random()*40;var x=cx0+Math.cos(an)*rr,z=cz0+Math.sin(an)*rr;var rk=new THREE.Mesh(rkG,rkM3);var s=0.8+Math.random()*2.4;rk.scale.set(s*1.3,s*0.6,s);rk.position.set(x,s*0.2,z);rk.rotation.y=Math.random()*6.28;rk.castShadow=true;scene.add(rk);}
-lhBeam=lighthouse(cx0+560,cz0-330);
+lhBeam=lighthouse(cx0+460,cz0-280);
 for(var t=0;t<12;t++){var an=Math.random()*6.283,rr=gs/2-70-Math.random()*45;umbrella(cx0+Math.cos(an)*rr,cz0+Math.sin(an)*rr);}
 gulls=[];for(var t=0;t<7;t++){gulls.push(mkGull(cx0+(Math.random()-0.5)*500,cz0+(Math.random()-0.5)*500,140+Math.random()*320,0.12+Math.random()*0.16,Math.random()*6.283,16+Math.random()*18));}
 clouds(10,cx0,cz0,0xffd8b0,0.6);
@@ -199,7 +203,7 @@ var sg=new THREE.BufferGeometry();sg.setAttribute('position',new THREE.Float32Bu
 scene.add(new THREE.Mesh(sg,new THREE.MeshBasicMaterial({color:0xffffff,side:THREE.DoubleSide})));
 var gs=TH.gs||(Math.max(bxx-bnx,bxz-bnz)+(TH.island?210:340));
 var ggt=TH.gnd();worldTex.push(ggt);
-var gnd=new THREE.Mesh(new THREE.PlaneGeometry(gs,gs),new THREE.MeshLambertMaterial({map:ggt}));
+var gnd=new THREE.Mesh(TH.island?new THREE.CircleGeometry(gs/2,48):new THREE.PlaneGeometry(gs,gs),new THREE.MeshLambertMaterial({map:ggt}));
 gnd.rotation.x=-Math.PI/2;gnd.position.set(cx0,-0.06,cz0);gnd.receiveShadow=true;scene.add(gnd);
 TH.deco(cx0,cz0,gs);
 function stand(pos,rot){var g=new THREE.Group();for(var r=0;r<4;r++){var m=new THREE.Mesh(new THREE.BoxGeometry(26,1.6,3),new THREE.MeshLambertMaterial({color:r%2?0x3a4a5a:0x556677}));m.position.set(0,1+r*1.6,-r*3);m.castShadow=true;g.add(m)}var roof=new THREE.Mesh(new THREE.BoxGeometry(26,0.4,12),new THREE.MeshLambertMaterial({color:0xd8d8d8}));roof.position.set(0,7.6,-4.5);roof.castShadow=true;g.add(roof);for(var r=0;r<4;r++){for(var q=0;q<12;q++){var hd=new THREE.Mesh(hg,hc[(r*12+q*5)%hc.length]);hd.position.set(-11+q*1.9,2.45+r*1.6,-r*3-0.4);g.add(hd)}}var rail=new THREE.Mesh(new THREE.BoxGeometry(26,0.12,0.12),new THREE.MeshPhongMaterial({color:0x9a9a9a,shininess:120}));rail.position.set(0,0.5,-0.9);g.add(rail);g.position.set(pos.x,0,pos.z);g.rotation.y=rot;scene.add(g)}
