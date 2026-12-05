@@ -11,5 +11,6 @@
 | ⚔️ | **Kage Wanderer Blade** — samurai blade quest with HP, XP and boss fights | <a href="https://cojmar.github.io/adria-xmas/assets/Kage_Wanderer_blade.html" target="_blank" rel="noopener">▶ PLAY</a> |
 | 🦁 | **Hakuna Matata** — savanna adventure, lion fun on canvas | <a href="https://cojmar.github.io/adria-xmas/assets/Hakuna_Matata.html" target="_blank" rel="noopener">▶ PLAY</a> |
 | 🎹 | **Piano Isle** — tap the note dock, make the isle sing | <a href="https://cojmar.github.io/adria-xmas/assets/Piano_Isle.html" target="_blank" rel="noopener">▶ PLAY</a> |
+| 🧊 | **Snake 3D** — 3D snake on a warping grid, slip through edges, steal food before the enemy snake | <a href="https://cojmar.github.io/adria-xmas/assets/Snake3D.html" target="_blank" rel="noopener">▶ PLAY</a> |
 
 ❄ **Merry Christmas 2026 from Adria Xmas Pack** ❄
