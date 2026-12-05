@@ -48,6 +48,8 @@ canvas{display:block}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 var el=function(i){return document.getElementById(i)};
+var PLAYER_MAX_KMH=100,AI_SLOW_PCT=8;
+var PLAYER_MAX=PLAYER_MAX_KMH/3.6,AI_MAX=PLAYER_MAX*(1-AI_SLOW_PCT/100);
 var Tlaps=3,HALF=13,N=400;
 var cam=new THREE.PerspectiveCamera(64,innerWidth/innerHeight,0.5,2000);
 var rend=new THREE.WebGLRenderer({antialias:true});rend.setPixelRatio(Math.min(devicePixelRatio,2));rend.setSize(innerWidth,innerHeight);rend.shadowMap.enabled=true;rend.shadowMap.type=THREE.PCFSoftShadowMap;document.body.appendChild(rend.domElement);rend.toneMapping=THREE.ACESFilmicToneMapping;rend.toneMappingExposure=1.06;
@@ -277,7 +279,7 @@ g.userData={w:wheels,f:front,brake:bl,rl:rl2,discs:discs};return g}
 var cars=[],cols=[0xe23030,0x2a60e0,0x2ac060,0xf0c020,0x9a40d0];
 function grid(c,q){var row=Math.floor(q/2),col=(q%2)?3.6:-3.6,d=2.2+row*4.6;c.x=S[0].x-SG[0].x*d+SD[0].x*col;c.z=S[0].z-SG[0].z*d+SD[0].z*col;c.h=Math.atan2(SG[0].x,SG[0].z);c.hv=c.h;c.sk=0;c.vx=0;c.vz=0;c.vf=0;c.vl=0;c.v=0;c.yaw=0;c.stir=0;c.lat=col;c.pi=-d/(segLen*N);c.prev=c.pi;c.laps=0;c.lapStart=0;c.lastLap=0;c.ptm=0}
 buildWorld(0);
-for(i=0;i<5;i++){var c={x:0,z:0,h:0,vx:0,vz:0,vf:0,vl:0,v:0,yaw:0,stir:0,lat:0,pi:0,prev:0,laps:0,lapStart:0,lastLap:0,isP:i===0,max:i===0?52:27+i*3.6,grip:18,col:'#'+cols[i].toString(16).padStart(6,'0')};grid(c,i);c.mesh=mkCar(cols[i],i+1);c.mesh.position.set(c.x,0,c.z);c.mesh.rotation.y=c.h;scene.add(c.mesh);cars.push(c)}
+for(i=0;i<5;i++){var c={x:0,z:0,h:0,vx:0,vz:0,vf:0,vl:0,v:0,yaw:0,stir:0,lat:0,pi:0,prev:0,laps:0,lapStart:0,lastLap:0,isP:i===0,max:i===0?PLAYER_MAX:AI_MAX,grip:18,col:'#'+cols[i].toString(16).padStart(6,'0')};grid(c,i);c.mesh=mkCar(cols[i],i+1);c.mesh.position.set(c.x,0,c.z);c.mesh.rotation.y=c.h;scene.add(c.mesh);cars.push(c)}
 var player=cars[0];
 var inp={U:0,B:0,L:0,R:0};
 var kd=function(e){var k=e.key.toLowerCase();if(k==='w'||k==='arrowup')inp.U=1;if(k==='s'||k==='arrowdown')inp.B=1;if(k==='a'||k==='arrowleft')inp.L=1;if(k==='d'||k==='arrowright')inp.R=1;if(k==='r')reset();if(k==='m')toggleMenu();e.preventDefault()};
@@ -411,7 +413,7 @@ cam.lookAt(lx,ly,lz);
 if(themeTick)themeTick(dt);upd(dust,dt);upd(smoke,dt);upd(spark,dt);rend.render(scene,cam);mm();
 el('hud').innerHTML='<b style="color:#8fd0ff">'+TRACKS[curTrack].name+'</b><br>LAP <b>'+Math.min(player.laps+1,Tlaps)+'</b> / '+Tlaps+'<br>POS <b>'+rank()+'</b> / '+cars.length+'<br>TIME <b>'+fmt(elapsed)+'</b><br>BEST <b>'+(best?fmt(best):'--')+'</b><br><span style="font-size:11px;opacity:.75">W drive · S brake/reverse · A/D steer · R restart · use on-screen buttons</span>';
 el('kmh').textContent=Math.round(spd*3.6);
-el('n').style.transform='rotate('+(30+240*Math.min(1,spd/52))+'deg)';
+el('n').style.transform='rotate('+(30+240*Math.min(1,spd/PLAYER_MAX))+'deg)';
 requestAnimationFrame(loop)}
 addEventListener('resize',function(){cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix();rend.setSize(innerWidth,innerHeight)});
 loop();
