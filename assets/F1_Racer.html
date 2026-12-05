@@ -120,7 +120,7 @@ function tickSeaside(dt){if(seaTexG){seaTexG.offset.x+=dt*0.014;seaTexG.offset.y
 var THEMES={
 classic:{sky:skyClassic,fog:[0xc6dcea,280,1150],hemi:[0xdfefff,0x4a6b3a,0.85],sun:[0xfff2df,1.15,160,240,120],fill:[0xbdd8ea,0.42,-150,110,-120],rim:[0xfff0d0,0.25,0,60,-200],grass:[0x51884d,0x487a46],gnd:groundClassic,gs:1600,deco:decoClassic,tick:null},
 mountain:{sky:skyMountain,fog:[0xc2d4e6,240,1050],hemi:[0xd8e8ff,0x5a6a5a,0.8],sun:[0xf2f6ff,1.12,120,300,80],fill:[0xc8d8ea,0.4,-150,110,-120],rim:[0xdce8f4,0.3,0,60,-200],grass:[0x5a7a4a,0x4a6a40],gnd:groundMountain,gs:2000,deco:decoMountain,tick:null},
-seaside:{sky:skySeaside,fog:[0xffb890,300,1250],hemi:[0xffc9a0,0x8a6a4a,0.72],sun:[0xffb37a,1.25,260,90,-180],fill:[0xff9a70,0.45,-180,80,140],rim:[0xffd0a0,0.35,0,50,-220],grass:[0xd8c48a,0xc8b478],gnd:groundSeaside,gs:0,deco:decoSeaside,tick:tickSeaside}
+seaside:{sky:skySeaside,fog:[0xffb890,300,1250],hemi:[0xffc9a0,0x8a6a4a,0.72],sun:[0xffb37a,1.25,260,90,-180],fill:[0xff9a70,0.45,-180,80,140],rim:[0xffd0a0,0.35,0,50,-220],grass:[0xd8c48a,0xc8b478],gnd:groundSeaside,gs:0,deco:decoSeaside,tick:tickSeaside,island:true}
 };
 function decoClassic(cx0,cz0){
 for(var t=0;t<70;t++){var x4=(Math.random()-0.5)*820+cx0,z4=(Math.random()-0.5)*820+cz0;if(distTrack(x4,z4)>HALF+13){var rk=new THREE.Mesh(rkG,rkM);var s4=0.5+Math.random()*1.6;rk.scale.set(s4*1.4,s4*0.7,s4);rk.position.set(x4,s4*0.3,z4);rk.rotation.y=Math.random()*6.28;rk.castShadow=true;scene.add(rk);}}
@@ -197,7 +197,7 @@ var A0=S[0].clone().addScaledVector(SD[0],HALF).addScaledVector(SG[0],-0.7),B0=S
 var sv=[A0.x,0.04,A0.z,B0.x,0.04,B0.z,C0.x,0.04,C0.z,D0.x,0.04,D0.z];
 var sg=new THREE.BufferGeometry();sg.setAttribute('position',new THREE.Float32BufferAttribute(sv,3));sg.setIndex([0,1,2,0,2,3]);sg.computeVertexNormals();
 scene.add(new THREE.Mesh(sg,new THREE.MeshBasicMaterial({color:0xffffff,side:THREE.DoubleSide})));
-var gs=TH.gs||(Math.max(bxx-bnx,bxz-bnz)+340);
+var gs=TH.gs||(Math.max(bxx-bnx,bxz-bnz)+(TH.island?210:340));
 var ggt=TH.gnd();worldTex.push(ggt);
 var gnd=new THREE.Mesh(new THREE.PlaneGeometry(gs,gs),new THREE.MeshLambertMaterial({map:ggt}));
 gnd.rotation.x=-Math.PI/2;gnd.position.set(cx0,-0.06,cz0);gnd.receiveShadow=true;scene.add(gnd);
